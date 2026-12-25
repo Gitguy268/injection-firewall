@@ -1,0 +1,17 @@
+injection-firewall
+Copyright 2026 Lucas Van De Weerd
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+src/guard.js is based on guard.ts from Browser Guard (same author, Apache License 2.0),
+https://github.com/Gitguy268/browser-guard.
+
+The model is downloaded on first use and is not in this repository. It is Browser Guard's injection
+guard (Apache License 2.0), a fine-tune of ettin-encoder-17m by JHU CLSP (MIT License), trained on
+BrowseSafe-Bench by Perplexity AI (MIT License) and on Browser Guard's own dataset. Its sources are
+listed in https://github.com/Gitguy268/browser-guard/blob/main/NOTICE.
+
+Libraries: @modelcontextprotocol/sdk (MIT), onnxruntime-node (MIT, Microsoft) and
+@huggingface/tokenizers (Apache License 2.0).
+
+Not affiliated with Anthropic, Hugging Face, Microsoft or Perplexity AI.

@@ -1,0 +1,38 @@
+{
+  "name": "injection-firewall",
+  "version": "0.1.0",
+  "description": "MCP proxy that removes prompt injections from web pages before your agent reads them, with a small local model",
+  "license": "Apache-2.0",
+  "author": "Lucas Van De Weerd",
+  "type": "module",
+  "bin": {
+    "injection-firewall": "src/cli.js"
+  },
+  "files": [
+    "src",
+    "NOTICE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Gitguy268/injection-firewall.git"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.js\""
+  },
+  "keywords": [
+    "mcp",
+    "prompt-injection",
+    "security",
+    "proxy",
+    "onnx",
+    "ai-agents"
+  ],
+  "dependencies": {
+    "@huggingface/tokenizers": "0.2.0",
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "onnxruntime-node": "1.31.1"
+  }
+}
