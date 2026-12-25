@@ -1,6 +1,6 @@
 // Downloads the Browser Guard injection model once and checks every file against a pinned hash.
 import { createHash } from "node:crypto";
-import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import { join } from "node:path";
 
@@ -22,7 +22,8 @@ export async function modelDir() {
   await mkdir(dir, { recursive: true });
   await Promise.all(Object.entries(FILES).map(async ([name, hash]) => {
     const path = join(dir, name);
-    if (sha256(await readFile(path).catch(() => "")) === hash) return;
+    const ready = async () => sha256(await readFile(path).catch(() => "")) === hash;
+    if (await ready()) return;
     const url = `https://huggingface.co/Lucasgitguy-co/browser-guard/resolve/${REVISION}/${FOLDER}/${name}`;
     const res = await fetch(url);
     if (!res.ok) throw new Error(`model download failed: ${res.status} for ${name}`);
@@ -30,7 +31,10 @@ export async function modelDir() {
     if (sha256(body) !== hash) throw new Error(`model download failed: wrong checksum for ${name}`);
     const tmp = `${path}.${process.pid}`; // two agents may start at the same time
     await writeFile(tmp, body);
-    await rename(tmp, path);
+    await rename(tmp, path).catch(async (e) => { // Windows refuses while the other one has the file open
+      await rm(tmp, { force: true });
+      if (!(await ready())) throw e;
+    });
   }));
   return dir;
 }
